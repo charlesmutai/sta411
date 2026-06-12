@@ -1,0 +1,23 @@
+---
+---
+title: "STA 411: Applied Time Series Analysis"
+subtitle: "Chapter 1: Introduction to Time Series Analysis"
+author: "Dr Mutai"
+date: "`r Sys.Date()`"
+site: bookdown::bookdown_site
+documentclass: book
+
+output:
+  bookdown::gitbook:
+    config:
+      toc:
+        collapse: subsection
+---
+
+# Preface {-}
+
+Welcome to STA 411: Applied Time Series Analysis.
+
+This course ...
+
+

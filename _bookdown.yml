@@ -1,0 +1,5 @@
+book_filename: "sta411"
+
+language:
+  ui:
+    chapter_name: "Chapter "

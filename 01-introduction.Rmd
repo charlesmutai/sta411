@@ -1,0 +1,479 @@
+---
+title: "STA 411 Applied Time Series Analysis"
+author: "Charles Mutai"
+author: "Mutai"
+date: "2026-06-12"
+output: 
+output:
+  html_document:
+    toc: true
+---
+
+# Chapter 1: Introduction to Time Series Analysis
+
+## 1.1 Learning Outcomes
+
+By the end of this chapter, students should be able to:
+
+1. Define a time series and identify its components.
+2. Distinguish between time series and cross-sectional data.
+3. Explain the importance and applications of time series analysis.
+4. Describe common patterns in time series data.
+5. Plot and interpret time series data using R.
+6. Understand the concepts of stationarity and forecasting.
+
+---
+
+# 1.2 Introduction
+
+Many phenomena in nature, business, engineering, economics, and environmental sciences are observed over time. Examples include:
+
+- Daily stock prices
+- Monthly rainfall amounts
+- Annual population growth
+- Hourly electricity demand
+- Weekly disease incidence rates
+
+Such observations form a **time series**.
+
+> A time series is a sequence of observations recorded at successive points in time, usually at equal intervals.
+
+Examples:
+
+| Time | Rainfall (mm) |
+|--------|--------|
+| Jan | 120 |
+| Feb | 95 |
+| Mar | 140 |
+| Apr | 160 |
+
+---
+
+# 1.3 What is Time Series Analysis?
+
+Time Series Analysis refers to statistical techniques used to analyze data collected over time.
+
+The objectives include:
+
+- Understanding underlying patterns
+- Explaining temporal behavior
+- Detecting trends and seasonal effects
+- Forecasting future values
+- Monitoring changes over time
+
+---
+
+# 1.4 Characteristics of Time Series Data
+
+Unlike ordinary statistical data, observations in a time series are often dependent.
+
+For example:
+
+\[
+Y_t = f(t)
+\]
+
+where:
+
+- \(Y_t\) = observation at time \(t\)
+- \(t\) = time index
+
+Examples:
+
+- Daily temperature
+- Monthly sales
+- Annual GDP
+
+The order of observations is important.
+
+---
+
+# 1.5 Types of Data Structures
+
+## Cross-Sectional Data
+
+Collected from many units at one point in time.
+
+Example:
+
+| Student | Score |
+|----------|---------|
+| A | 80 |
+| B | 65 |
+| C | 72 |
+
+---
+
+## Time Series Data
+
+Collected from one unit over multiple time periods.
+
+Example:
+
+| Year | Production |
+|------|------|
+| 2020 | 150 |
+| 2021 | 165 |
+| 2022 | 180 |
+
+---
+
+## Panel Data
+
+Combination of cross-sectional and time series data.
+
+Example:
+
+Production of several factories observed over several years.
+
+---
+
+# 1.6 Components of a Time Series
+
+A time series commonly consists of four components:
+
+\[
+Y_t = T_t + S_t + C_t + I_t
+\]
+
+where:
+
+- \(T_t\) = Trend component
+- \(S_t\) = Seasonal component
+- \(C_t\) = Cyclical component
+- \(I_t\) = Irregular component
+
+---
+
+## 1.6.1 Trend Component
+
+A long-term increase or decrease in the data.
+
+Examples:
+
+- Population growth
+- Inflation rates
+- Internet users
+
+### Example
+
+```{r}
+years <- 2015:2024
+sales <- c(100,105,112,120,128,135,145,155,165,175)
+
+plot(years,sales,type="b",
+     main="Trend Component",
+     xlab="Year",
+     ylab="Sales")
+```
+
+---
+
+## 1.6.2 Seasonal Component
+
+Regular fluctuations occurring within a fixed period.
+
+Examples:
+
+- Monthly rainfall
+- Quarterly sales
+- Daily electricity demand
+
+```{r}
+month <- 1:12
+rain <- c(50,45,60,120,180,220,210,200,170,140,90,60)
+
+plot(month,rain,type="b",
+     main="Seasonal Pattern",
+     xlab="Month",
+     ylab="Rainfall")
+```
+
+---
+
+## 1.6.3 Cyclical Component
+
+Long-term oscillations around the trend.
+
+Examples:
+
+- Business cycles
+- Economic booms and recessions
+
+Characteristics:
+
+- Duration exceeds one year
+- No fixed periodicity
+
+---
+
+## 1.6.4 Irregular Component
+
+Random fluctuations caused by unexpected events.
+
+Examples:
+
+- Floods
+- Pandemics
+- Political unrest
+
+These effects are unpredictable.
+
+---
+
+# 1.7 Visualization of Time Series Data
+
+Visualization is usually the first step in analysis.
+
+## Example Using AirPassengers Dataset
+
+```{r}
+plot(AirPassengers,
+     main="Monthly Airline Passengers",
+     ylab="Passengers")
+```
+
+Questions to ask:
+
+- Is there a trend?
+- Is seasonality present?
+- Are there outliers?
+- Is variability changing?
+
+---
+
+# 1.8 Time Series Patterns
+
+Common patterns include:
+
+### Trend
+
+```{r}
+plot(AirPassengers)
+```
+
+---
+
+### Seasonality
+
+Seasonal peaks occur at regular intervals.
+
+Examples:
+
+- Christmas sales
+- Tourism demand
+
+---
+
+### Cycles
+
+Business and economic fluctuations over several years.
+
+---
+
+### Randomness
+
+Unpredictable movements caused by chance factors.
+
+---
+
+# 1.9 Time Series Frequency
+
+Frequency indicates how often observations are recorded.
+
+| Frequency | Example |
+|------------|------------|
+| Hourly | Electricity usage |
+| Daily | Temperature |
+| Weekly | Disease counts |
+| Monthly | Rainfall |
+| Quarterly | GDP |
+| Annually | Population |
+
+---
+
+# 1.10 Time Series Objects in R
+
+R stores time series data using the `ts()` function.
+
+Syntax:
+
+```r
+ts(data, start, frequency)
+```
+
+Example:
+
+```{r}
+sales <- c(120,130,140,150,160,170)
+
+sales.ts <- ts(sales,
+               start=2019,
+               frequency=1)
+
+sales.ts
+```
+
+---
+
+# 1.11 Creating Monthly Time Series
+
+```{r}
+rainfall <- c(
+120,100,90,85,150,220,
+250,240,210,180,150,130)
+
+rain.ts <- ts(rainfall,
+              start=c(2024,1),
+              frequency=12)
+
+rain.ts
+```
+
+---
+
+# 1.12 Plotting Time Series in R
+
+```{r}
+plot(rain.ts,
+     main="Monthly Rainfall",
+     ylab="Rainfall (mm)",
+     xlab="Month")
+```
+
+---
+
+# 1.13 Stationarity
+
+A fundamental concept in time series analysis.
+
+A time series is **stationary** if:
+
+1. Mean remains constant over time.
+2. Variance remains constant.
+3. Covariance depends only on lag.
+
+Stationary data are easier to model and forecast.
+
+---
+
+## Example of Non-Stationary Series
+
+```{r}
+plot(AirPassengers,
+     main="Non-Stationary Series")
+```
+
+Observations:
+
+- Increasing mean
+- Increasing variability
+
+---
+
+# 1.14 Why Stationarity Matters
+
+Most forecasting models assume stationarity.
+
+Examples:
+
+- AR
+- MA
+- ARMA
+- ARIMA
+
+If data are non-stationary, transformations may be required.
+
+---
+
+# 1.15 Forecasting
+
+Forecasting involves predicting future values using historical observations.
+
+Applications:
+
+- Weather prediction
+- Sales forecasting
+- Demand forecasting
+- Population projections
+- Disease surveillance
+
+---
+
+# 1.16 Applications of Time Series Analysis
+
+## Economics
+
+- GDP forecasting
+- Inflation monitoring
+- Exchange rate prediction
+
+## Agriculture
+
+- Rainfall forecasting
+- Crop yield prediction
+
+## Health
+
+- Disease outbreak monitoring
+- Hospital admissions forecasting
+
+## Engineering
+
+- Signal processing
+- Equipment monitoring
+
+## Environmental Science
+
+- Climate change studies
+- Water quality monitoring
+
+---
+
+# 1.17 Time Series Analysis Workflow
+
+1. Data collection
+2. Data visualization
+3. Pattern identification
+4. Stationarity assessment
+5. Model selection
+6. Parameter estimation
+7. Diagnostic checking
+8. Forecasting
+9. Evaluation
+
+---
+
+# 1.18 Summary
+
+In this chapter we have learned:
+
+- Definition of time series data
+- Differences between time series and cross-sectional data
+- Components of a time series
+- Visualization techniques
+- Time series objects in R
+- Stationarity concepts
+- Applications of forecasting
+
+These concepts form the foundation for advanced topics such as autocorrelation, ARIMA models, seasonal decomposition, and forecasting techniques.
+
+---
+
+# Exercises
+
+1. Define a time series and give three examples.
+2. Distinguish between trend and seasonality.
+3. Explain the four components of a time series.
+4. Create a monthly time series object in R.
+5. Plot the `AirPassengers` dataset and identify visible patterns.
+6. Why is stationarity important in time series analysis?
+7. List five applications of time series forecasting.
+
+---
+
+# Recommended Reading
+
+1. Hyndman, R. J., & Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.).
+2. Box, G. E. P., Jenkins, G. M., Reinsel, G. C., & Ljung, G. M. *Time Series Analysis: Forecasting and Control*.
+3. Shumway, R. H., & Stoffer, D. S. *Time Series Analysis and Its Applications with R*.
